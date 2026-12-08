@@ -1,117 +1,232 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Plug4Picks — Tracked Sports Betting Picks</title>
-
-<template id="__bundler_thumbnail" data-bg-color="#0A0907">
-  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#FFD56B"/>
-        <stop offset="55%" stop-color="#E8C467"/>
-        <stop offset="100%" stop-color="#B8902F"/>
-      </linearGradient>
-      <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#9BF0C0"/>
-        <stop offset="100%" stop-color="#4ADE80"/>
-      </linearGradient>
-      <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="rgba(74,222,128,0.4)"/>
-        <stop offset="100%" stop-color="rgba(74,222,128,0)"/>
-      </radialGradient>
-    </defs>
-    <ellipse cx="600" cy="400" rx="520" ry="320" fill="url(#halo)"/>
-    <path d="M 640 220 L 530 410 L 600 410 L 530 580 L 680 380 L 600 380 Z"
-          fill="url(#gold)" opacity="0.95"/>
-    <text x="380" y="500" font-family="Georgia, serif" font-style="italic"
-          font-size="280" font-weight="400" fill="url(#gold)" letter-spacing="-8">P</text>
-    <text x="720" y="500" font-family="Georgia, serif" font-style="italic"
-          font-size="280" font-weight="400" fill="url(#green)" letter-spacing="-8">4</text>
-  </svg>
-</template>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plug4Picks · Plug In. Cash Out.</title>
+<meta name="description" content="Receipts-based sports picks. Every pick is saved at the exact price it went out, win or lose. Free on Telegram until VIP opens January 4.">
+<meta property="og:title" content="Plug4Picks · Plug In. Cash Out.">
+<meta property="og:description" content="Every pick saved at the exact price it went out, win or lose.">
+<meta property="og:image" content="plug4picks-logo.jpeg">
+<link rel="icon" href="plug4picks-logo.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<!-- Bundler-friendly logo source: bundler scans img src natively and replaces with a blob URL -->
-<img id="logoSrc" src="./plug4picks-logo.jpeg" alt="" style="display:none" aria-hidden="true"/>
-<div class="page">
-  <div id="storm"></div>
-  <div class="content">
 
-    <!-- ── HERO + EMAIL ── -->
-    <div id="hero"></div>
-    <div id="email"></div>
-
-    <!-- ── TRACKED RECORD ── -->
-    <div class="section-divider"><span class="section-eyebrow"><span class="bolt">⚡</span>Tracked Record<span class="eyebrow-tag">· Updated Weekly</span></span></div>
-    <div id="season"></div>
-    <div id="weekly"></div>
-
-    <!-- ── BANKROLL & UNIT CALCULATOR ── -->
-    <div class="section-divider"><span class="section-eyebrow"><span class="bolt">⚡</span>Free Tool</span></div>
-    <div class="section-header" id="tool">
-      <h2 class="section-title">What's a <em>Bankroll</em> &amp; <span class="green">Unit Size</span>?</h2>
-      <p class="section-sub">Your <strong>bankroll</strong> is your total betting stash — not your daily spend. Using <strong>units</strong> (a % of your bankroll) builds long-term success and weathers any bad streak.</p>
-    </div>
-    <div id="calc"></div>
-
-    <!-- ── CTAs ── -->
-    <div class="section-divider" id="stayPlugged"><span class="section-eyebrow"><span class="bolt">⚡</span>Stay Plugged</span></div>
-    <div id="cta"></div>
-
-    <div id="foot"></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Plug4Picks home"><img src="plug4picks-logo.jpeg" alt="Plug4Picks" width="48" height="48"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#record">The record</a>
+      <a href="#offer">VIP</a>
+      <a href="learn.html">Free Guides &amp; Tools</a>
+      <a class="pill-btn" href="https://t.me/Plug4picks" target="_blank" rel="noopener">Join the free Telegram</a>
+    </nav>
   </div>
-</div>
+</header>
 
-<!-- ── Floating Telegram FAB — bottom-right wayfinder ── -->
-<a href="#stayPlugged" class="telegram-fab" id="telegramFab" aria-label="Free Picks via Telegram">
-  <span class="fab-emoji" aria-hidden="true">🔌</span>
-  <span class="fab-label">Free Picks</span>
-  <span class="fab-tg" aria-hidden="true">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M21.93 4.34a1.4 1.4 0 0 0-1.85-1.39L2.6 9.78a1 1 0 0 0 .08 1.88l4.4 1.46 1.7 5.45a.8.8 0 0 0 1.32.32l2.66-2.47 4.55 3.34a1.4 1.4 0 0 0 2.18-.81z"/></svg>
-  </span>
-</a>
+<main>
+  <!-- Hero, desktop: pinned scroll scene -->
+  <section id="hero" class="scene d-only" aria-label="Plug In. Cash Out.">
+    <div class="pin">
+      <svg class="bolts" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <path class="bolt" d="M210 0 L180 140 L222 150 L160 330" stroke="#E8C467" stroke-width="2" fill="none"/>
+        <path class="bolt b2" d="M1260 0 L1290 120 L1248 132 L1300 300" stroke="#6EE898" stroke-width="2" fill="none"/>
+        <path class="bolt b3" d="M720 0 L700 90 L736 98 L690 220" stroke="#3FD8FF" stroke-width="1.5" fill="none"/>
+      </svg>
+      <div class="stage" data-fit="720">
+        <div class="hero-halo halo" data-hero="halo"></div>
+        <img class="hero-logo power" data-hero="logo" src="plug4picks-logo.jpeg" alt="Plug4Picks logo">
+        <div class="hero-copy">
+          <h1 class="serif" data-step="0">Plug In.<br><span class="it gold">Cash Out.</span></h1>
+          <p class="lede" data-step="1">Receipts-based picks. Tracked systems. Real outcomes. Every pick is saved at the exact price it went out, win or lose.</p>
+          <div class="signup" data-step="2" data-signup></div>
+          <div class="vip-row" data-step="3"><span class="vip-pill">VIP opens January 4</span><span>The first 25 on the list lock in the founder price.</span></div>
+        </div>
+        <div class="cue" data-hero="cue"><span>Scroll</span><svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true"><rect x="1" y="1" width="12" height="20" rx="6" fill="none" stroke="currentColor"/><circle cx="7" cy="7" r="2" fill="currentColor"/></svg></div>
+      </div>
+    </div>
+  </section>
 
-<script src="partials.js"></script>
-<script>
-  var __logoEl = document.getElementById('logoSrc');
-  var __logoSrc = __logoEl ? __logoEl.currentSrc || __logoEl.src : '';
-  document.getElementById('storm').innerHTML  = buildStormOverlay();
-  document.getElementById('hero').innerHTML   = buildHero({ logoSrc: __logoSrc });
-  document.getElementById('email').innerHTML  = buildEmailForm();
-  document.getElementById('season').innerHTML = buildSeasonCard();
-  document.getElementById('weekly').innerHTML = buildWeeklyCard();
-  document.getElementById('calc').innerHTML   = buildCalcCardSideBySide();
-  document.getElementById('cta').innerHTML    = buildCtaRow();
-  document.getElementById('foot').innerHTML   = buildFoot();
-</script>
-<script src="app.js"></script>
-<script>
-  // ── Telegram FAB: scroll-to-CTA + auto-hide when CTAs visible ──
-  (function () {
-    const fab = document.getElementById('telegramFab');
-    const ctaSection = document.querySelector('.cta-row');
-    if (!fab) return;
-    fab.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.getElementById('stayPlugged') || ctaSection;
-      if (!target) return;
-      const rect = target.getBoundingClientRect();
-      const y = window.scrollY + rect.top - 40;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    });
-    if (ctaSection && 'IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { fab.classList.toggle('hidden', en.isIntersecting); });
-      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
-      obs.observe(ctaSection);
-    }
-  })();
-</script>
+  <!-- Hero, phones -->
+  <section class="m-only m-hero">
+    <img class="power" src="plug4picks-logo.jpeg" alt="Plug4Picks logo">
+    <h1 class="serif">Plug In.<br><span class="it gold">Cash Out.</span></h1>
+    <p class="lede">Receipts-based picks. Tracked systems. Real outcomes. Every pick is saved at the exact price it went out, win or lose.</p>
+    <div class="signup" data-signup></div>
+    <div class="vip-row"><span class="vip-pill">VIP opens January 4</span><span>The first 25 on the list lock in the founder price.</span></div>
+  </section>
+
+  <!-- Receipts to offer, desktop -->
+  <section id="record" class="scene d-only" aria-label="The receipts and the offer">
+    <span id="offer" class="sr"></span>
+    <div class="pin">
+      <div class="stage" data-fit="1010" style="padding-top:50px">
+        <div class="heads">
+          <div class="head head-a" data-rec="headA">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <h2 class="big serif">The receipts.</h2>
+              <p>Every pick since December 1, graded at the price it went out.</p>
+            </div>
+            <p class="stamp" data-r="stamp">Last updated 12/7, 7:00 AM PT</p>
+          </div>
+          <div class="head" data-rec="headB" style="opacity:0">
+            <h2 class="big serif">Right now, it's <span class="it green">all free.</span></h2>
+            <p>Every VIP pick goes to the free Telegram until VIP opens January 4.</p>
+          </div>
+        </div>
+        <div class="board">
+          <div class="labels" aria-hidden="true">
+            <span data-label="0">Picks</span><span data-label="1">When they arrive</span><span data-label="2">Good-to price</span><span data-label="3">Price</span>
+          </div>
+          <article class="ticket vip" data-rec="vip">
+            <div class="t-top"><span class="serif">VIP</span><span class="sub">Since Dec 1</span></div>
+            <div class="rec" data-rec="vipRec">
+              <div class="score"><span class="serif" data-r="vip.wl">28–14</span><span class="num up" data-r="vip.roi">+32.2% ROI</span></div>
+              <dl class="stats">
+                <div><dt>Win rate</dt><dd class="num" data-r="vip.win">66.7%</dd></div>
+                <div><dt>Units</dt><dd class="num up" data-r="vip.units">+10.42u</dd></div>
+                <div><dt>Beat the close</dt><dd class="num up" data-r="vip.clv">+0.6%</dd></div>
+              </dl>
+              <div class="foot"><span data-r="vip.count">42 graded, 1 waiting on games</span><span>Win or lose</span></div>
+            </div>
+            <div class="row" data-row="0">Every pick the system makes</div>
+            <div class="row" data-row="1">The moment it fires, often the night before</div>
+            <div class="row" data-row="2">The full ladder, every step</div>
+            <div class="row price" data-row="3"><span class="serif">$19.99<small>/mo</small></span><span>First 25, locked for all of 2027. Then $29.99.</span></div>
+          </article>
+          <article class="ticket free" data-rec="free">
+            <div class="t-top"><span class="serif">Free</span><span class="sub">Since Dec 1</span></div>
+            <div class="rec" data-rec="freeRec">
+              <div class="score"><span class="serif" data-r="free.wl">10–8</span><span class="num up" data-r="free.roi">+5.3% ROI</span></div>
+              <dl class="stats">
+                <div><dt>Win rate</dt><dd class="num" data-r="free.win">55.6%</dd></div>
+                <div><dt>Units</dt><dd class="num up" data-r="free.units">+0.78u</dd></div>
+                <div><dt>Beat the close</dt><dd class="num up" data-r="free.clv">+2.4%</dd></div>
+              </dl>
+              <div class="foot"><span data-r="free.count">18 graded, 1 waiting on games</span><span>Win or lose</span></div>
+            </div>
+            <div class="row" data-row="0">1–2 a day</div>
+            <div class="row" data-row="1">A few hours before the game</div>
+            <div class="row" data-row="2">The bet line</div>
+            <div class="row price" data-row="3"><span class="serif">$0</span><span>And until January 4, every VIP pick too.</span></div>
+          </article>
+        </div>
+        <div class="ctas" data-rec="ctas" style="opacity:0">
+          <div class="cta-col" style="left:270px"><a class="btn btn-gold" href="#join">Reserve a founder spot</a><span>The first 25 lock in $19.99 a month for all of 2027.</span></div>
+          <div class="cta-col" style="left:730px"><a class="btn btn-line" href="https://t.me/Plug4picks" target="_blank" rel="noopener">Join the free Telegram</a><span>Get every VIP pick free until January 4, then keep getting free picks after.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Receipts to offer, phones -->
+  <section class="m-only m-rec">
+    <h2 class="big serif">The receipts.</h2>
+    <p class="stamp" data-r="stamp">Last updated 12/7, 7:00 AM PT</p>
+    <article class="ticket vip">
+      <div class="t-top"><span class="serif">VIP</span><span class="sub">Since Dec 1</span></div>
+      <div class="rec">
+        <div class="score"><span class="serif" data-r="vip.wl">28–14</span><span class="num up" data-r="vip.roi">+32.2% ROI</span></div>
+        <dl class="stats">
+          <div><dt>Win rate</dt><dd class="num" data-r="vip.win">66.7%</dd></div>
+          <div><dt>Units</dt><dd class="num up" data-r="vip.units">+10.42u</dd></div>
+          <div><dt>Beat the close</dt><dd class="num up" data-r="vip.clv">+0.6%</dd></div>
+        </dl>
+        <div class="foot"><span data-r="vip.count">42 graded, 1 waiting on games</span></div>
+      </div>
+    </article>
+    <article class="ticket free">
+      <div class="t-top"><span class="serif">Free</span><span class="sub">Since Dec 1</span></div>
+      <div class="rec">
+        <div class="score"><span class="serif" data-r="free.wl">10–8</span><span class="num up" data-r="free.roi">+5.3% ROI</span></div>
+        <dl class="stats">
+          <div><dt>Win rate</dt><dd class="num" data-r="free.win">55.6%</dd></div>
+          <div><dt>Units</dt><dd class="num up" data-r="free.units">+0.78u</dd></div>
+          <div><dt>Beat the close</dt><dd class="num up" data-r="free.clv">+2.4%</dd></div>
+        </dl>
+        <div class="foot"><span data-r="free.count">18 graded, 1 waiting on games</span></div>
+      </div>
+    </article>
+    <h2 class="big serif" style="margin-top:40px">Right now, it's <span class="it green">all free.</span></h2>
+    <table class="m-offer">
+      <thead><tr><th></th><th class="gold">VIP</th><th class="green">Free</th></tr></thead>
+      <tbody>
+        <tr><th>Picks</th><td>Every pick the system makes</td><td>1–2 a day</td></tr>
+        <tr><th>When they arrive</th><td>The moment it fires, often the night before</td><td>A few hours before the game</td></tr>
+        <tr><th>Good-to price</th><td>The full ladder, every step</td><td>The bet line</td></tr>
+        <tr><th>Price</th><td>$19.99/mo for the first 25, locked for all of 2027. Then $29.99.</td><td>$0. And until January 4, every VIP pick too.</td></tr>
+      </tbody>
+    </table>
+    <div class="m-ctas">
+      <a class="btn btn-gold" href="#join">Reserve a founder spot</a>
+      <a class="btn btn-line" href="https://t.me/Plug4picks" target="_blank" rel="noopener">Join the free Telegram</a>
+    </div>
+  </section>
+
+  <!-- Free Guides & Tools teaser -->
+  <section class="section">
+    <div class="teaser">
+      <div class="teaser-copy">
+        <h2 class="big serif">Free Guides <span class="it gold">&amp; Tools</span></h2>
+        <p>Whether you're brand new to sports betting or have a few years under your belt, there's always room to learn. Here are the tips and guides on how I take care of my bankroll and unit size.</p>
+        <a class="btn btn-gold" href="learn.html">Open Free Guides &amp; Tools</a>
+      </div>
+      <figure class="chart">
+        <figcaption><span class="serif">Ten straight losses on a $1,000 bankroll</span><span>Same bad streak, three unit sizes.</span></figcaption>
+        <svg viewBox="0 0 520 300" role="img" aria-label="After ten losses: 1% units leave $900, 2% leave $800, 3% leave $700">
+          <g stroke="rgba(255,235,200,.08)"><line x1="40" y1="30" x2="500" y2="30"/><line x1="40" y1="110" x2="500" y2="110"/><line x1="40" y1="190" x2="500" y2="190"/><line x1="40" y1="270" x2="500" y2="270"/></g>
+          <g fill="rgba(245,239,227,.5)" font-size="12" font-family="JetBrains Mono, monospace"><text x="0" y="34">$1k</text><text x="0" y="114">$900</text><text x="0" y="194">$800</text><text x="0" y="274">$700</text></g>
+          <polyline points="40,30 420,110" stroke="#6EE898" stroke-width="3" fill="none"/>
+          <polyline points="40,30 420,190" stroke="#E8C467" stroke-width="3" fill="none"/>
+          <polyline points="40,30 420,270" stroke="#F87171" stroke-width="3" fill="none"/>
+          <g font-size="14" font-family="JetBrains Mono, monospace" font-weight="700"><text x="430" y="115" fill="#6EE898">1% $900</text><text x="430" y="195" fill="#E8C467">2% $800</text><text x="430" y="275" fill="#F87171">3% $700</text></g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Stay plugged -->
+  <section id="join" class="join">
+    <div class="join-glow halo" aria-hidden="true"></div>
+    <div class="join-in">
+      <h2 class="serif">Stay <span class="it gold">plugged.</span></h2>
+      <p>Get the welcome email, the free Telegram link, and first word when VIP opens January 4. The first 25 on the list lock in the founder price.</p>
+      <div class="signup" data-signup></div>
+    </div>
+  </section>
+</main>
+
+<section class="social" id="social" aria-label="Follow Plug4Picks">
+  <div class="s-card journey">
+    <h3 class="serif">Join the journey.</h3>
+    <p>Daily picks &amp; weekly recaps</p>
+    <div class="s-btns">
+      <a class="s-btn x" href="https://x.com/Plug_4_Picks" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.4 8.5L23 22h-6.8l-5.3-6.9L4.8 22H1.7l7.9-9.1L1.5 2h7l4.8 6.3zm-1.2 18h1.9L7.4 3.9H5.4z"/></svg>Follow on X</a>
+      <a class="s-btn ig" href="https://www.instagram.com/plug4picks" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Follow on IG</a>
+    </div>
+  </div>
+  <div class="s-card tg">
+    <span class="free-tag">FREE</span>
+    <h3 class="serif">Join the Telegram.</h3>
+    <p>Every pick sent right to your phone</p>
+    <div class="s-btns">
+      <a class="s-btn tgb" href="https://t.me/Plug4picks" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.93 4.34a1.4 1.4 0 0 0-1.85-1.39L2.6 9.78a1 1 0 0 0 .08 1.88l4.4 1.46 1.7 5.45a.8.8 0 0 0 1.32.32l2.66-2.47 4.55 3.34a1.4 1.4 0 0 0 2.18-.81z"/></svg>Join the channel</a>
+    </div>
+  </div>
+</section>
+<a class="fab" id="fab" href="https://t.me/Plug4picks" target="_blank" rel="noopener" aria-label="Free picks on Telegram"><span aria-hidden="true">🔌</span>Free Picks<span class="fab-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.93 4.34a1.4 1.4 0 0 0-1.85-1.39L2.6 9.78a1 1 0 0 0 .08 1.88l4.4 1.46 1.7 5.45a.8.8 0 0 0 1.32.32l2.66-2.47 4.55 3.34a1.4 1.4 0 0 0 2.18-.81z"/></svg></span></a>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Plug4Picks LLC</span>
+    <p class="rg">21+. For entertainment. Gambling problem? Call 1-800-GAMBLER. Past results don't guarantee future results.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
 </body>
 </html>

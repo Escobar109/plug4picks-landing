@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Guides &amp; Tools · Plug4Picks</title>
+<meta name="description" content="Free bankroll and unit size calculator, and how to bet with units: risk a unit vs win a unit.">
+<link rel="icon" href="plug4picks-logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="./" aria-label="Plug4Picks home"><img src="plug4picks-logo.jpeg" alt="Plug4Picks" width="48" height="48"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="./#record">The record</a>
+      <a href="./#offer">VIP</a>
+      <a href="learn.html" aria-current="page">Free Guides &amp; Tools</a>
+      <a class="pill-btn" href="https://t.me/Plug4picks" target="_blank" rel="noopener">Join the free Telegram</a>
+    </nav>
+  </div>
+</header>
+
+<main class="tools">
+  <header>
+    <h1 class="big serif" style="margin:0;font-size:clamp(52px,8vw,88px);line-height:1">Free Guides <span class="it gold">&amp; Tools</span></h1>
+    <p>Whether you're brand new to sports betting or have a few years under your belt, there's always room to learn. Here are the tips and guides on how I take care of my bankroll and unit size. Beginner guides on odds, CLV and reading a sportsbook are on the way.</p>
+  </header>
+
+  <section class="card" id="calc" aria-labelledby="calcHead">
+    <h3 class="serif" id="calcHead">What's a bankroll and unit size?</h3>
+    <p class="intro">Your bankroll is your total betting stash, not your daily spend. Betting in units, a set % of your bankroll, is how you ride out any bad streak.</p>
+    <div class="grid2">
+      <div class="field"><label for="bankroll">Total bankroll ($)</label><input id="bankroll" inputmode="decimal" value="1000" autocomplete="off"></div>
+      <div class="out" aria-live="polite"><span>$ per unit</span><span class="num" id="unit">$20</span><span id="unitNote">2% of $1,000</span></div>
+    </div>
+    <div>
+      <h4 style="margin:0 0 12px;font-size:18px;font-weight:600">Choose your unit size wisely</h4>
+      <div class="choices">
+        <button class="choice" type="button" data-pct="1" style="--c:#6EE898"><span class="k">Conservative</span><span class="serif">1%</span><span class="d">Per unit: <span class="num" data-u>$10</span></span></button>
+        <button class="choice" type="button" data-pct="2" style="--c:#E8C467"><span class="k">Balanced</span><span class="serif">2%</span><span class="d">Per unit: <span class="num" data-u>$20</span></span></button>
+        <button class="choice" type="button" data-pct="3" style="--c:#F87171"><span class="k">Aggressive</span><span class="serif">3%</span><span class="d">Per unit: <span class="num" data-u>$30</span></span></button>
+      </div>
+    </div>
+    <div class="streak">
+      <h4>Losing streaks hit everyone, even sharp bettors.</h4>
+      <p>Here's your bankroll after 10 straight losses at each size.</p>
+      <svg id="streakChart" viewBox="0 0 680 290" role="img"></svg>
+      <p id="streakNote"></p>
+    </div>
+  </section>
+
+  <section class="card" id="ledgers" aria-labelledby="ledHead">
+    <h3 class="serif" id="ledHead">How should you bet with units?</h3>
+    <p class="intro">Same 10-pick record. Different dollar totals. In this example, 1 unit = $100.</p>
+    <div class="choices" style="grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))">
+      <button class="choice" type="button" data-mode="risk" style="--c:#E8C467"><b>Risk a unit</b><span class="d2">Keep your wager at $100 every time. Your winnings change with the odds.</span></button>
+      <button class="choice" type="button" data-mode="win" style="--c:#6EE898"><b>Win a unit</b><span class="d2">Aim to win $100 every time. Your wager changes with the odds.</span></button>
+    </div>
+    <div class="grid2">
+      <div class="scen">
+        <span class="scen-pill green" style="border-color:rgba(110,232,152,.4)">A winning week, 7–3</span>
+        <div class="box" data-ledger="win:risk" style="--c:#E8C467"><h5>Risk a unit</h5></div>
+        <div class="box" data-ledger="win:win" style="--c:#6EE898"><h5>Win a unit</h5></div>
+      </div>
+      <div class="scen">
+        <span class="scen-pill" style="color:#F87171;border-color:rgba(248,113,113,.4)">A losing week, 3–7</span>
+        <div class="box" data-ledger="loss:risk" style="--c:#E8C467"><h5>Risk a unit</h5></div>
+        <div class="box" data-ledger="loss:win" style="--c:#6EE898"><h5>Win a unit</h5></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="join" class="join">
+  <div class="join-glow halo" aria-hidden="true"></div>
+  <div class="join-in">
+    <h2 class="serif">Stay <span class="it gold">plugged.</span></h2>
+    <p>Get on the list. You'll hear first when VIP opens, and the first 25 lock in $19.99 a month for all of 2027.</p>
+    <div class="signup" data-signup></div>
+  </div>
+</section>
+
+<section class="social" id="social" aria-label="Follow Plug4Picks">
+  <div class="s-card journey">
+    <h3 class="serif">Join the journey.</h3>
+    <p>Daily picks &amp; weekly recaps</p>
+    <div class="s-btns">
+      <a class="s-btn x" href="https://x.com/Plug_4_Picks" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.4 8.5L23 22h-6.8l-5.3-6.9L4.8 22H1.7l7.9-9.1L1.5 2h7l4.8 6.3zm-1.2 18h1.9L7.4 3.9H5.4z"/></svg>Follow on X</a>
+      <a class="s-btn ig" href="https://www.instagram.com/plug4picks" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Follow on IG</a>
+    </div>
+  </div>
+  <div class="s-card tg">
+    <span class="free-tag">FREE</span>
+    <h3 class="serif">Join the Telegram.</h3>
+    <p>Every pick sent right to your phone</p>
+    <div class="s-btns">
+      <a class="s-btn tgb" href="https://t.me/Plug4picks" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.93 4.34a1.4 1.4 0 0 0-1.85-1.39L2.6 9.78a1 1 0 0 0 .08 1.88l4.4 1.46 1.7 5.45a.8.8 0 0 0 1.32.32l2.66-2.47 4.55 3.34a1.4 1.4 0 0 0 2.18-.81z"/></svg>Join the channel</a>
+    </div>
+  </div>
+</section>
+<a class="fab" id="fab" href="https://t.me/Plug4picks" target="_blank" rel="noopener" aria-label="Free picks on Telegram"><span aria-hidden="true">🔌</span>Free Picks<span class="fab-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.93 4.34a1.4 1.4 0 0 0-1.85-1.39L2.6 9.78a1 1 0 0 0 .08 1.88l4.4 1.46 1.7 5.45a.8.8 0 0 0 1.32.32l2.66-2.47 4.55 3.34a1.4 1.4 0 0 0 2.18-.81z"/></svg></span></a>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 Plug4Picks LLC</span>
+    <p class="rg">21+. For entertainment. Gambling problem? Call 1-800-GAMBLER. Past results don't guarantee future results.</p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
