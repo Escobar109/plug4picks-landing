@@ -232,3 +232,33 @@ figure.chart svg { width: 100%; height: auto; }
 .fab .fab-i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.3); }
 .fab.hide { opacity: 0; transform: translateY(20px); pointer-events: none; }
 @media (max-width: 900px) { .free-tag { position: static; align-self: flex-start; } .social { padding: 0 22px 60px; } .s-card { padding: 30px 24px; } .s-card h3 { font-size: 36px; } .fab { font-size: 16px; right: 14px; bottom: 14px; } }
+
+/* Every VIP pick, graded (scrolling list under the receipts) */
+.picks-sec { background: var(--ink2); border-top: 1px solid var(--line); }
+.picks-in { max-width: 1160px; margin: 0 auto; padding: 90px 40px 100px; display: flex; flex-direction: column; gap: 26px; }
+.picks-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+.picks-head h2 { margin: 0; font-size: 56px; line-height: 1; }
+.picks-head p { margin: 10px 0 0; font-size: 17px; color: var(--dim); }
+.plist { border: 1px solid rgba(255,235,200,.12); border-radius: 16px; background: var(--raise); overflow: hidden; }
+.prow { display: grid; grid-template-columns: 110px minmax(0,1fr) 90px 70px; align-items: center; gap: 16px; padding: 16px 26px; border-top: 1px solid var(--line); }
+.prow.hd { border-top: 0; padding-top: 14px; padding-bottom: 14px; font-size: 13px; color: rgba(245,239,227,.55); background: rgba(255,235,200,.03); }
+.pscroll { max-height: 560px; overflow-y: auto; scrollbar-color: rgba(232,196,103,.4) transparent; }
+.pscroll .prow:first-child { border-top: 0; }
+.prow .dt { font-size: 15px; color: rgba(245,239,227,.7); }
+.prow .dt small { display: block; font-size: 12px; color: rgba(245,239,227,.45); margin-top: 3px; }
+.prow .gm { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prow .pk { display: block; white-space: normal; margin-top: 4px; font-size: 15px; color: var(--gold); }
+.prow .un { font-size: 15px; color: rgba(245,239,227,.8); text-align: right; }
+.res { justify-self: end; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.res.W { background: rgba(74,222,128,.14); color: var(--green); }
+.res.L { background: rgba(248,113,113,.12); color: var(--red); }
+.res.P { background: rgba(255,235,200,.08); color: var(--cream); }
+.plist-foot { display: flex; justify-content: space-between; padding: 14px 26px; border-top: 1px solid var(--line); font-size: 14px; color: rgba(245,239,227,.55); }
+@media (max-width: 900px) {
+  .picks-in { padding: 60px 22px 70px; }
+  .picks-head h2 { font-size: 42px; }
+  .prow { grid-template-columns: 62px minmax(0,1fr) 34px; padding: 14px 16px; gap: 12px; }
+  .prow .un, .prow.hd span:nth-child(3) { display: none; }
+  .prow .pk::after { content: attr(data-u); color: rgba(245,239,227,.55); margin-left: 8px; }
+  .plist-foot { padding: 12px 16px; }
+}

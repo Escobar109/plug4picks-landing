@@ -39,8 +39,26 @@
     fetch(RECORD_URL, { mode: 'cors' }).then(function (res) { return res.ok ? res.json() : null; }).then(function (d) {
       if (!d || !d.vip) return;
       show('vip', d.vip); show('free', d.free);
+      showPicks(d.vipPicks);
       if (d.updatedLabel) fill('stamp', 'Last updated ' + d.updatedLabel);
     }).catch(function () {});
+  }
+
+
+  // ---- Every VIP pick, graded: finished games only, from the same 7 AM PT feed as the record
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function showPicks(list) {
+    var box = document.getElementById('pickRows');
+    if (!box || !list || !list.length) return;
+    var sec = document.getElementById('picks'); if (sec) sec.hidden = false;
+    var day = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric' });
+    var sport = { SOCCER: 'Soccer' };
+    box.innerHTML = list.map(function (p) {
+      var u = (+p.units) + 'u';
+      return '<div class="prow" role="listitem"><span class="dt">' + day.format(new Date(p.kickoff)) + '<small>' + esc(sport[p.sport] || p.sport) + '</small></span>' +
+        '<span class="gm">' + esc(p.matchup) + '<span class="pk" data-u="' + u + '">' + esc(p.pick) + '</span></span>' +
+        '<span class="un num">' + u + '</span><span class="res ' + esc(p.result) + '" aria-label="' + ({ W: 'Win', L: 'Loss', P: 'Push' }[p.result] || p.result) + '">' + esc(p.result) + '</span></div>';
+    }).join('');
   }
 
   // ---- Pinned scroll scenes (desktop only; phones get the stacked version)
