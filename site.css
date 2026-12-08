@@ -49,8 +49,9 @@ img { display: block; }
 .bolts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* Hero */
-#hero { height: 1700px; }
-#hero .stage { height: 720px; }
+#hero { height: 1350px; }
+#hero .pin { align-items: center; }
+#hero .stage { height: 600px; }
 .hero-halo { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(74,222,128,.32), rgba(232,196,103,.10) 45%, rgba(10,9,7,0) 70%); }
 .hero-logo { position: absolute; box-shadow: 0 0 0 1px rgba(110,232,152,.35), 0 30px 90px rgba(74,222,128,.28); }
 .hero-copy { position: absolute; left: 0; top: 70px; width: 680px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
@@ -60,12 +61,12 @@ img { display: block; }
 .vip-pill { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--ink); background: var(--gold); padding: 9px 16px; border-radius: 999px; box-shadow: 0 0 30px rgba(232,196,103,.35); }
 .vip-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
 .vip-row span:last-child { font-size: 15px; color: rgba(245,239,227,.65); }
-.cue { position: absolute; left: 0; right: 0; top: 640px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
+.cue { position: absolute; left: 0; right: 0; top: 560px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); }
 .signup { width: 520px; max-width: 100%; min-height: 60px; }
 .signup iframe { max-width: 100%; }
 
 /* Receipts to offer */
-#record { height: 2400px; background: var(--ink2); border-top: 1px solid var(--line); }
+#record { height: 1750px; background: var(--ink2); border-top: 1px solid var(--line); }
 #record .stage { height: 900px; }
 .heads { position: relative; width: 1160px; height: 150px; }
 .head { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
@@ -211,27 +212,27 @@ figure.chart svg { width: 100%; height: auto; }
 .sum b.neg { color: var(--red); }
 
 /* Social cards (from the old site's Stay Plugged row) */
-.social { max-width: 1160px; margin: 0 auto; padding: 0 40px 90px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px,100%),1fr)); gap: 28px; }
-.s-card { position: relative; border-radius: 22px; padding: 40px 44px; display: flex; flex-direction: column; gap: 14px; }
+.social { max-width: 1000px; margin: 0 auto; padding: 0 40px 80px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px,100%),1fr)); gap: 20px; }
+.s-card { position: relative; border-radius: 18px; padding: 26px 28px; display: flex; flex-direction: column; gap: 8px; }
 .s-card.journey { background: linear-gradient(180deg, rgba(232,196,103,.06), rgba(20,17,13,.6)); border: 1px solid rgba(232,196,103,.35); }
 .s-card.tg { background: linear-gradient(180deg, rgba(63,216,255,.07), rgba(14,18,22,.7)); border: 1px solid rgba(90,180,240,.4); }
-.s-card h3 { margin: 0; font-size: 44px; font-style: italic; line-height: 1.05; }
+.s-card h3 { margin: 0; font-size: 32px; font-style: italic; line-height: 1.05; }
 .s-card.journey h3 { color: var(--gold); } .s-card.tg h3 { color: #6CC4F5; }
-.s-card p { margin: 0 0 18px; font-size: 19px; color: rgba(245,239,227,.75); }
-.s-btns { display: flex; flex-direction: column; gap: 14px; margin-top: auto; }
-.s-btn { display: flex; align-items: center; justify-content: center; gap: 14px; height: 70px; border-radius: 14px; font-size: 21px; font-weight: 700; color: var(--cream); }
+.s-card p { margin: 0 0 12px; font-size: 15px; color: rgba(245,239,227,.75); }
+.s-btns { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.s-btn { display: flex; align-items: center; justify-content: center; gap: 14px; height: 48px; border-radius: 11px; font-size: 16px; font-weight: 700; color: var(--cream); }
 .s-btn svg { flex: none; }
 .s-btn.x { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.22); }
 .s-btn.ig { background: linear-gradient(90deg, rgba(225,48,108,.16), rgba(232,150,60,.14)); border: 1px solid rgba(225,48,108,.5); color: #F5B8C9; }
 .s-btn.tgb { background: linear-gradient(180deg, #62B8F0, #3E9BDA); color: #08131C; box-shadow: 0 10px 30px rgba(62,155,218,.3); }
 .s-btn:hover { filter: brightness(1.1); color: inherit; }
 .s-btn.tgb:hover { color: #08131C; }
-.free-tag { position: absolute; top: 26px; right: 26px; background: var(--volt); color: #062A12; font-weight: 800; font-size: 15px; letter-spacing: .08em; padding: 7px 16px; border-radius: 999px; box-shadow: 0 0 20px rgba(74,222,128,.45); }
+.free-tag { position: absolute; top: 22px; right: 22px; background: var(--volt); color: #062A12; font-weight: 800; font-size: 12px; letter-spacing: .08em; padding: 5px 12px; border-radius: 999px; box-shadow: 0 0 20px rgba(74,222,128,.45); }
 .fab { position: fixed; right: 22px; bottom: 22px; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 22px; border-radius: 999px; background: linear-gradient(180deg, #62B8F0, #3E9BDA); color: #08131C; font-weight: 700; font-size: 19px; box-shadow: 0 12px 40px rgba(62,155,218,.4); transition: opacity .3s, transform .3s; }
 .fab:hover { color: #08131C; }
 .fab .fab-i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.3); }
 .fab.hide { opacity: 0; transform: translateY(20px); pointer-events: none; }
-@media (max-width: 900px) { .free-tag { position: static; align-self: flex-start; } .social { padding: 0 22px 60px; } .s-card { padding: 30px 24px; } .s-card h3 { font-size: 36px; } .fab { font-size: 16px; right: 14px; bottom: 14px; } }
+@media (max-width: 900px) { .free-tag { position: static; align-self: flex-start; } .social { padding: 0 22px 60px; } .s-card { padding: 22px 20px; } .s-card h3 { font-size: 28px; } .fab { font-size: 16px; right: 14px; bottom: 14px; } }
 
 /* Every VIP pick, graded (scrolling list under the receipts) */
 .picks-sec { background: var(--ink2); border-top: 1px solid var(--line); }

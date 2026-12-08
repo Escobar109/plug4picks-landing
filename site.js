@@ -72,13 +72,13 @@
   }
   function setStyle(el, o) { if (el) for (var k in o) el.style[k] = o[k]; }
   function heroFrame(p) {
-    var t = ease(clamp(p / .3));
+    var t = ease(clamp(p / .22));
     var size = lerp(440, 340, t), left = lerp(580 - 220, 820, t), top = lerp(90, 130, t);
     setStyle(hero.querySelector('[data-hero="logo"]'), { width: size + 'px', height: size + 'px', left: left + 'px', top: top + 'px', borderRadius: size * .14 + 'px' });
     var hs = size * 2;
     setStyle(hero.querySelector('[data-hero="halo"]'), { width: hs + 'px', height: hs + 'px', left: (left + size / 2 - hs / 2) + 'px', top: (top + size / 2 - hs / 2) + 'px' });
     setStyle(hero.querySelector('[data-hero="cue"]'), { opacity: String(1 - clamp(p / .1)) });
-    var at = [.35, .45, .58, .7];
+    var at = [.24, .34, .44, .54];
     $$('[data-step]', hero).forEach(function (el) {
       var k = clamp((p - at[+el.getAttribute('data-step')]) / .08);
       setStyle(el, { opacity: String(k), transform: 'translateY(' + (1 - k) * 24 + 'px)', pointerEvents: k > .5 ? 'auto' : 'none' });
@@ -86,24 +86,24 @@
   }
   var ROW_TOP = [110, 200, 290, 390];
   function recFrame(p) {
-    var m = ease(clamp((p - .22) / .38));
+    var m = ease(clamp((p - .12) / .3));
     var q = function (sel) { return rec.querySelector('[data-rec="' + sel + '"]'); };
     setStyle(q('vip'), { left: lerp(0, 270, m) + 'px', width: lerp(560, 430, m) + 'px' });
     setStyle(q('free'), { left: lerp(600, 730, m) + 'px', width: lerp(560, 430, m) + 'px' });
-    var fade = 1 - clamp((p - .22) / .2);
+    var fade = 1 - clamp((p - .12) / .16);
     setStyle(q('vipRec'), { opacity: String(fade), visibility: fade ? 'visible' : 'hidden' });
     setStyle(q('freeRec'), { opacity: String(fade), visibility: fade ? 'visible' : 'hidden' });
     setStyle(q('headA'), { opacity: String(fade) });
-    var hb = clamp((p - .4) / .12);
+    var hb = clamp((p - .26) / .1);
     setStyle(q('headB'), { opacity: String(hb), transform: 'translateY(' + (1 - hb) * 20 + 'px)' });
     for (var i = 0; i < 4; i++) {
-      var k = clamp((p - (.56 + i * .08)) / .06);
+      var k = clamp((p - (.42 + i * .07)) / .06);
       $$('[data-row="' + i + '"], [data-label="' + i + '"]', rec).forEach(function (el) {
         var pad = el.hasAttribute('data-label') && i > 0 ? 13 : 0;
         setStyle(el, { top: ROW_TOP[i] + pad + 'px', opacity: String(k), transform: 'translateY(' + (1 - k) * 16 + 'px)' });
       });
     }
-    var c = clamp((p - .88) / .06);
+    var c = clamp((p - .7) / .06);
     setStyle(q('ctas'), { opacity: String(c), pointerEvents: c > .5 ? 'auto' : 'none' });
   }
   function frame() {
