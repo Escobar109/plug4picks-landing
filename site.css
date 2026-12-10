@@ -34,23 +34,23 @@ img { display: block; }
 
 /* Motion */
 @keyframes strike { 0%,100%{opacity:0} 1%{opacity:1} 1.4%{opacity:.15} 1.8%{opacity:.95} 2.4%{opacity:0} 3%{opacity:.5} 3.4%{opacity:0} }
-@keyframes poweron { 0%,40%{opacity:0;filter:brightness(.4)} 48%{opacity:.9;filter:brightness(2)} 56%{opacity:.2} 64%{opacity:1;filter:brightness(2.2)} 72%{opacity:.5} 100%{opacity:1;filter:brightness(1)} }
+@keyframes poweron { 0%{opacity:.85;filter:brightness(.7)} 12%{opacity:1;filter:brightness(1.9)} 20%{opacity:.45} 30%{opacity:1;filter:brightness(2.1)} 40%{opacity:.7} 100%{opacity:1;filter:brightness(1)} }
 @keyframes breathe { 0%,100%{opacity:.55;transform:scale(1)} 50%{opacity:1;transform:scale(1.06)} }
 .bolt { animation: strike 14s linear infinite; opacity: 0; }
 .b2 { animation-delay: 6s; } .b3 { animation-delay: 10.5s; } .b4 { animation-delay: 3s; }
-.power { animation: poweron 2.4s ease-out both; }
+.power { animation: poweron 1.2s ease-out both; }
 .halo { animation: breathe 4.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .bolt, .power, .halo { animation: none; } .power { opacity: 1; } html { scroll-behavior: auto; } }
 
 /* Pinned scroll scenes (desktop). site.js sets each piece's position and fade as you scroll. */
 .scene { position: relative; }
-.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; justify-content: center; box-sizing: border-box; }
+.pin { position: sticky; top: 0; height: var(--vh, 100vh); overflow: hidden; display: flex; justify-content: center; box-sizing: border-box; }
 .stage { position: relative; width: 1160px; flex: none; transform-origin: top center; }
 .bolts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 /* Hero */
 #hero { height: 1350px; }
-#hero .pin { align-items: center; }
+#hero .pin, #record .pin { align-items: flex-start; }
 #hero .stage { height: 600px; }
 .hero-halo { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(74,222,128,.32), rgba(232,196,103,.10) 45%, rgba(10,9,7,0) 70%); }
 .hero-logo { position: absolute; box-shadow: 0 0 0 1px rgba(110,232,152,.35), 0 30px 90px rgba(74,222,128,.28); }
@@ -67,7 +67,7 @@ img { display: block; }
 
 /* Receipts to offer */
 #record { height: 1750px; background: var(--ink2); border-top: 1px solid var(--line); }
-#record .stage { height: 900px; }
+#record .stage { height: 850px; }
 .heads { position: relative; width: 1160px; height: 150px; }
 .head { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
 .head-a { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 24px; }
@@ -75,10 +75,10 @@ h2.big { margin: 0; font-size: 76px; line-height: 1; }
 .head p { margin: 0; font-size: 18px; color: var(--dim); }
 .stamp { margin: 0 0 6px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(245,239,227,.7); white-space: nowrap; }
 .stamp::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 12px var(--volt); }
-.board { position: relative; width: 1160px; height: 600px; margin-top: 40px; }
-.labels { position: absolute; left: 0; top: 0; width: 250px; height: 600px; }
+.board { position: relative; width: 1160px; height: 520px; margin-top: 40px; }
+.labels { position: absolute; left: 0; top: 0; width: 250px; height: 520px; }
 .labels span { position: absolute; font-size: 16px; color: rgba(245,239,227,.6); }
-.ticket { position: absolute; top: 0; height: 600px; border-radius: 6px; padding: 36px; overflow: hidden; }
+.ticket { position: absolute; top: 0; height: 520px; border-radius: 6px; padding: 36px; overflow: hidden; }
 .ticket.vip { background: var(--cream); color: #1B1712; box-shadow: 0 40px 80px rgba(0,0,0,.45); }
 .ticket.free { background: var(--raise); border: 1px solid rgba(110,232,152,.28); }
 .t-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
@@ -114,7 +114,7 @@ h2.big { margin: 0; font-size: 76px; line-height: 1; }
 
 /* Free Guides & Tools teaser */
 .section { border-top: 1px solid var(--line); }
-.teaser { max-width: 1160px; margin: 0 auto; padding: 110px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px,100%),1fr)); gap: 64px; align-items: center; }
+.teaser { max-width: 1160px; margin: 0 auto; padding: 64px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px,100%),1fr)); gap: 64px; align-items: center; }
 .teaser-copy { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
 .teaser-copy p { margin: 0; font-size: 19px; line-height: 1.65; color: rgba(245,239,227,.75); }
 figure.chart { margin: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -126,7 +126,7 @@ figure.chart svg { width: 100%; height: auto; }
 /* Stay plugged */
 .join { position: relative; overflow: hidden; border-top: 1px solid var(--line); }
 .join-glow { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(circle, rgba(232,196,103,.12), rgba(10,9,7,0) 60%); }
-.join-in { position: relative; max-width: 760px; margin: 0 auto; padding: 130px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; }
+.join-in { position: relative; max-width: 760px; margin: 0 auto; padding: 76px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px; }
 .join h2 { margin: 0; font-size: 104px; line-height: .95; }
 .join p { margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: var(--dim); }
 .join .signup { margin: 0 auto; }
@@ -184,8 +184,6 @@ figure.chart svg { width: 100%; height: auto; }
 @media (max-width: 900px) {
   .wrap { padding: 0 22px; }
   .nav { gap: 16px; font-size: 14px; }
-  .d-only { display: none !important; }
-  .m-only { display: block; }
   .m-hero { padding: 40px 22px 70px; display: flex; flex-direction: column; gap: 22px; position: relative; overflow: hidden; }
   .m-hero img { width: 220px; height: 220px; border-radius: 30px; align-self: center; margin-bottom: 10px; }
   .m-hero h1 { margin: 0; font-size: 76px; line-height: .92; }
@@ -201,8 +199,8 @@ figure.chart svg { width: 100%; height: auto; }
   .m-offer thead th { border-top: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 24px; }
   .m-offer tbody th { font-weight: 500; color: rgba(245,239,227,.6); }
   .m-ctas { display: flex; flex-direction: column; gap: 10px; }
-  .teaser { padding: 70px 22px; }
-  .join-in { padding: 90px 22px; }
+  .teaser { padding: 44px 22px; }
+  .join-in { padding: 56px 22px; }
   .join h2 { font-size: 68px; }
   .tools { padding: 30px 22px 70px; }
   .card { padding: 22px; }
@@ -231,12 +229,12 @@ figure.chart svg { width: 100%; height: auto; }
 .fab { position: fixed; right: 22px; bottom: 22px; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 22px; border-radius: 999px; background: linear-gradient(180deg, #62B8F0, #3E9BDA); color: #08131C; font-weight: 700; font-size: 19px; box-shadow: 0 12px 40px rgba(62,155,218,.4); transition: opacity .3s, transform .3s; }
 .fab:hover { color: #08131C; }
 .fab .fab-i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.3); }
-.fab.hide { opacity: 0; transform: translateY(20px); pointer-events: none; }
+.fab.hide, .fab.hide-scene { opacity: 0; transform: translateY(20px); pointer-events: none; }
 @media (max-width: 900px) { .free-tag { position: static; align-self: flex-start; } .social { padding: 0 22px 60px; } .s-card { padding: 22px 20px; } .s-card h3 { font-size: 28px; } .fab { font-size: 16px; right: 14px; bottom: 14px; } }
 
 /* Every VIP pick, graded (scrolling list under the receipts) */
 .picks-sec { background: var(--ink2); border-top: 1px solid var(--line); }
-.picks-in { max-width: 1160px; margin: 0 auto; padding: 90px 40px 100px; display: flex; flex-direction: column; gap: 26px; }
+.picks-in { max-width: 1160px; margin: 0 auto; padding: 56px 40px 64px; display: flex; flex-direction: column; gap: 26px; }
 .picks-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .picks-head h2 { margin: 0; font-size: 56px; line-height: 1; }
 .picks-head p { margin: 10px 0 0; font-size: 17px; color: var(--dim); }
@@ -256,10 +254,115 @@ figure.chart svg { width: 100%; height: auto; }
 .res.P { background: rgba(255,235,200,.08); color: var(--cream); }
 .plist-foot { display: flex; justify-content: space-between; padding: 14px 26px; border-top: 1px solid var(--line); font-size: 14px; color: rgba(245,239,227,.55); }
 @media (max-width: 900px) {
-  .picks-in { padding: 60px 22px 70px; }
+  .picks-in { padding: 40px 22px 48px; }
   .picks-head h2 { font-size: 42px; }
   .prow { grid-template-columns: 62px minmax(0,1fr) 34px; padding: 14px 16px; gap: 12px; }
   .prow .un, .prow.hd span:nth-child(3) { display: none; }
   .prow .pk::after { content: attr(data-u); color: rgba(245,239,227,.55); margin-left: 8px; }
   .plist-foot { padding: 12px 16px; }
+}
+
+/* Dec 9: same scroll scenes on phones (portrait layout), small round Telegram button, beat-the-close note */
+.btc { display: block; margin-top: 6px; font-size: 15px; color: rgba(245,239,227,.55); }
+.fab-e, .fab-t { display: inline; }
+@media (max-width: 900px) {
+  .fab { padding: 0; width: 54px; height: 54px; justify-content: center; gap: 0; background: linear-gradient(180deg, #62B8F0, #3E9BDA); }
+  .fab .fab-e, .fab .fab-t { display: none; }
+  .fab .fab-i { background: none; width: 54px; height: 54px; }
+  .pin { padding: 0 12px; }
+  .stage { width: 360px; }
+  #hero { height: 1150px; }
+  #hero .stage { height: 600px; }
+  .hero-copy { top: 150px; width: 360px; gap: 14px; }
+  .hero-copy h1 { font-size: 64px; }
+  .lede { font-size: 15px; line-height: 1.55; }
+  .vip-row { gap: 8px; } .vip-pill { font-size: 14px; padding: 7px 12px; } .vip-row span:last-child { font-size: 13px; }
+  .cue { top: 540px; }
+  #record { height: 1650px; }
+  #record .stage { height: 930px; padding-top: 0; }
+  .heads { width: 360px; height: 175px; }
+  .head-a { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; }
+  h2.big { font-size: 44px; }
+  .head p { font-size: 14px; }
+  .btc { font-size: 12px; }
+  .stamp { font-size: 12px; margin: 0; }
+  .board { width: 360px; height: 560px; margin-top: 14px; }
+  .labels { display: none; }
+  .ticket { padding: 16px; border-radius: 6px; }
+  .t-top .serif { font-size: 24px; } .t-top .sub { font-size: 12px; }
+  .rec { left: 16px; right: 16px; top: 52px; gap: 12px; }
+  .score { gap: 10px; padding-bottom: 10px; }
+  .score .serif { font-size: 64px; } .score .num { font-size: 16px; }
+  .stats { gap: 8px; } .stats dt { font-size: 11px; } .stats dd { font-size: 18px; }
+  .foot { padding-top: 10px; font-size: 11px; }
+  .row { left: 14px; right: 14px; font-size: 13px; line-height: 1.35; }
+  .row::before { content: attr(data-l); display: block; font-size: 10.5px; letter-spacing: .02em; opacity: .6; margin-bottom: 3px; }
+  .row.price .serif { font-size: 30px; } .row.price .serif small { font-size: 14px; } .row.price span:last-child { font-size: 11.5px; }
+  .ctas { width: 360px; height: 150px; margin-top: 12px; }
+  .cta-col { width: 176px; gap: 6px; }
+  .cta-col .btn { padding: 12px 8px; font-size: 13px; border-radius: 10px; }
+  .cta-col span { font-size: 11px; }
+  .prow .gm { white-space: normal; }
+}
+
+/* Dec 9 pm: founder price shows the regular price crossed out; one big Telegram button; centered phone hero */
+.row.price s.was { font-size: .5em; margin-right: 10px; opacity: .7; text-decoration-thickness: 2px; vertical-align: middle; }
+.row.price .founder { display: inline-block; align-self: flex-start; font-weight: 600; color: #6B4A08 !important; background: rgba(232,196,103,.35); padding: 3px 8px; border-radius: 6px; }
+@media (max-width: 900px) {
+  .hero-copy { align-items: center; text-align: center; }
+  .vip-row { justify-content: center; }
+  .signup > div { margin: 0 auto; }
+  .row.price .founder { font-size: 10.5px; padding: 2px 6px; }
+}
+
+/* Dec 9 late: phone tickets — bigger text, no graded/win-or-lose footer */
+@media (max-width: 900px) {
+  .foot { display: none; }
+  .head p { font-size: 15.5px; } .btc { font-size: 13px; } .stamp { font-size: 13px; }
+  .t-top .serif { font-size: 26px; } .t-top .sub { font-size: 13px; }
+  .score .serif { font-size: 70px; } .score .num { font-size: 18px; }
+  .stats dt { font-size: 12.5px; } .stats dd { font-size: 21px; }
+  .rec { top: 56px; gap: 14px; }
+  .row { font-size: 14px; } .row::before { font-size: 11.5px; }
+  .cta-col span { font-size: 12px; }
+}
+
+/* nav link group */
+.nav .links { display: flex; gap: 30px; align-items: center; }
+/* Dec 9 night: bigger text in the receipts/offer scene (laptop + phone); centered phone header */
+.head p { font-size: 20px; } .btc { font-size: 17px; } .stamp { font-size: 16px; }
+.stats dt { font-size: 15px; } .stats dd { font-size: 30px; }
+.score .num { font-size: 23px; }
+.foot { font-size: 14px; }
+.row { font-size: 20px; } .row.price span:last-child { font-size: 16px; }
+.labels span { font-size: 18px; }
+.cta-col span { font-size: 15px; }
+@media (max-width: 900px) {
+  .site-head .wrap { flex-direction: column; align-items: center; gap: 14px; padding-top: 18px; padding-bottom: 6px; }
+  .site-head .mark { display: none; }
+  .nav { flex-direction: column; gap: 12px; width: 100%; }
+  .nav a:not(.pill-btn) { display: inline-block; }
+  .nav .links { display: flex; justify-content: center; gap: 28px; font-size: 16px; }
+  .nav .pill-btn { width: 100%; max-width: 340px; text-align: center; padding: 13px 20px; font-size: 16px; }
+  .head p { font-size: 17px; } .btc { font-size: 14.5px; } .stamp { font-size: 14.5px; }
+  .t-top .serif { font-size: 28px; } .t-top .sub { font-size: 14px; }
+  .score .num { font-size: 19px; }
+  .stats dt { font-size: 14px; } .stats dd { font-size: 23px; }
+  .row { font-size: 15.5px; } .row::before { font-size: 12.5px; }
+  .row.price span:last-child { font-size: 12.5px; }
+  .row.price .founder { font-size: 12px; }
+  .cta-col span { font-size: 13px; }
+  .cta-col .btn { font-size: 14px; }
+}
+
+/* Dec 9 night 2: the offer scene shrinks to fit the screen, so it is built shorter and its text set to match the page */
+.scene h2.big { font-size: 64px; }
+@media (max-width: 900px) {
+  #record .stage { height: 672px; }
+  .heads { height: 140px; }
+  .scene h2.big { font-size: 42px; line-height: 1.02; }
+  .head p { font-size: 17px; line-height: 1.4; }
+  .board { height: 452px; }
+  .ctas { height: 56px; }
+  .cta-col span { display: none; }
 }

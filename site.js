@@ -33,7 +33,7 @@
     if (r.winPct != null) fill(side + '.win', r.winPct.toFixed(1) + '%');
     if (r.units != null) fill(side + '.units', sign(r.units, 2) + 'u', r.units);
     if (r.clv != null) fill(side + '.clv', sign(r.clv, 1) + '%', r.clv);
-    fill(side + '.count', r.graded + ' graded' + (r.pending ? ', ' + r.pending + ' waiting on games' : ''));
+    fill(side + '.count', r.graded + ' graded');
   }
   if ($$('[data-r]').length && window.fetch) {
     fetch(RECORD_URL, { mode: 'cors' }).then(function (res) { return res.ok ? res.json() : null; }).then(function (d) {
@@ -56,7 +56,7 @@
     box.innerHTML = list.map(function (p) {
       var u = (+p.units) + 'u';
       return '<div class="prow" role="listitem"><span class="dt">' + day.format(new Date(p.kickoff)) + '<small>' + esc(sport[p.sport] || p.sport) + '</small></span>' +
-        '<span class="gm">' + esc(p.matchup) + '<span class="pk" data-u="' + u + '">' + esc(p.pick) + '</span></span>' +
+        '<span class="gm">' + esc(p.matchup) + '<span class="pk" data-u="' + u + '">' + esc(p.pick) + (p.odds != null ? ' (' + (p.odds > 0 ? '+' : '') + p.odds + ')' : '') + '</span></span>' +
         '<span class="un num">' + u + '</span><span class="res ' + esc(p.result) + '" aria-label="' + ({ W: 'Win', L: 'Loss', P: 'Push' }[p.result] || p.result) + '">' + esc(p.result) + '</span></div>';
     }).join('');
   }
@@ -64,32 +64,53 @@
   // ---- Pinned scroll scenes (desktop only; phones get the stacked version)
   var hero = document.getElementById('hero');
   var rec = document.getElementById('record');
-  function progress(el, vh) { var r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - vh)); }
+  // An optional scroll box (#sc) lets a preview run the scenes inside a fixed-height frame; the live site scrolls the window.
+  var SC = document.getElementById('sc');
+  function progress(el, vh) { var r = el.getBoundingClientRect(); var top0 = SC ? SC.getBoundingClientRect().top : 0; return clamp(-(r.top - top0) / (r.height - vh)); }
   function fit(stage, vw, vh) {
-    var h = Number(stage.getAttribute('data-fit')) || 800;
-    var s = Math.min(1, (vw - 48) / 1160, (vh - 40) / h);
+    var mob = vw <= 900;
+    var h = Number(stage.getAttribute(mob ? 'data-fit-m' : 'data-fit')) || 800;
+    var w = mob ? 360 : 1160;
+    var s = Math.min(mob ? 1.15 : 1, (vw - (mob ? 24 : 48)) / w, (vh - (mob ? 24 : 40)) / h);
     stage.style.transform = 'scale(' + s + ')';
+    stage.style.marginTop = Math.max(0, (vh - h * s) / 2) + 'px';
   }
   function setStyle(el, o) { if (el) for (var k in o) el.style[k] = o[k]; }
   function heroFrame(p) {
     var t = ease(clamp(p / .22));
-    var size = lerp(440, 340, t), left = lerp(580 - 220, 820, t), top = lerp(90, 130, t);
+    var size, left, top;
+    if (MOB) { size = lerp(220, 120, t); left = 180 - size / 2; top = lerp(10, 0, t); }
+    else { size = lerp(440, 340, t); left = lerp(580 - 220, 820, t); top = lerp(90, 130, t); }
+    var copy = hero.querySelector('.hero-copy');
+    if (copy) copy.style.top = MOB ? lerp(250, 150, t) + 'px' : '';
     setStyle(hero.querySelector('[data-hero="logo"]'), { width: size + 'px', height: size + 'px', left: left + 'px', top: top + 'px', borderRadius: size * .14 + 'px' });
     var hs = size * 2;
     setStyle(hero.querySelector('[data-hero="halo"]'), { width: hs + 'px', height: hs + 'px', left: (left + size / 2 - hs / 2) + 'px', top: (top + size / 2 - hs / 2) + 'px' });
     setStyle(hero.querySelector('[data-hero="cue"]'), { opacity: String(1 - clamp(p / .1)) });
     var at = [.24, .34, .44, .54];
     $$('[data-step]', hero).forEach(function (el) {
-      var k = clamp((p - at[+el.getAttribute('data-step')]) / .08);
+      var st = +el.getAttribute('data-step');
+      var k = MOB && st === 0 ? 1 : clamp((p - at[st]) / .08);
       setStyle(el, { opacity: String(k), transform: 'translateY(' + (1 - k) * 24 + 'px)', pointerEvents: k > .5 ? 'auto' : 'none' });
     });
   }
   var ROW_TOP = [110, 200, 290, 390];
+  var ROW_TOP_M = [52, 134, 234, 326];
+  var MOB = false;
   function recFrame(p) {
     var m = ease(clamp((p - .12) / .3));
     var q = function (sel) { return rec.querySelector('[data-rec="' + sel + '"]'); };
-    setStyle(q('vip'), { left: lerp(0, 270, m) + 'px', width: lerp(560, 430, m) + 'px' });
-    setStyle(q('free'), { left: lerp(600, 730, m) + 'px', width: lerp(560, 430, m) + 'px' });
+    if (MOB) {
+      setStyle(q('vip'), { left: '0px', width: lerp(360, 176, m) + 'px', top: '0px', height: lerp(214, 452, m) + 'px' });
+      setStyle(q('free'), { left: lerp(0, 184, m) + 'px', width: lerp(360, 176, m) + 'px', top: lerp(234, 0, m) + 'px', height: lerp(214, 452, m) + 'px' });
+      setStyle(rec.querySelector('.vip-cta'), { left: '0px', width: '176px' });
+      setStyle(rec.querySelector('.free-cta'), { left: '184px', width: '176px' });
+    } else {
+      setStyle(q('vip'), { left: lerp(0, 270, m) + 'px', width: lerp(560, 430, m) + 'px', top: '0px', height: '520px' });
+      setStyle(q('free'), { left: lerp(600, 730, m) + 'px', width: lerp(560, 430, m) + 'px', top: '0px', height: '520px' });
+      setStyle(rec.querySelector('.vip-cta'), { left: '270px', width: '430px' });
+      setStyle(rec.querySelector('.free-cta'), { left: '730px', width: '430px' });
+    }
     var fade = 1 - clamp((p - .12) / .16);
     setStyle(q('vipRec'), { opacity: String(fade), visibility: fade ? 'visible' : 'hidden' });
     setStyle(q('freeRec'), { opacity: String(fade), visibility: fade ? 'visible' : 'hidden' });
@@ -100,15 +121,18 @@
       var k = clamp((p - (.42 + i * .07)) / .06);
       $$('[data-row="' + i + '"], [data-label="' + i + '"]', rec).forEach(function (el) {
         var pad = el.hasAttribute('data-label') && i > 0 ? 13 : 0;
-        setStyle(el, { top: ROW_TOP[i] + pad + 'px', opacity: String(k), transform: 'translateY(' + (1 - k) * 16 + 'px)' });
+        setStyle(el, { top: (MOB ? ROW_TOP_M[i] : ROW_TOP[i] + pad) + 'px', opacity: String(k), transform: 'translateY(' + (1 - k) * 16 + 'px)' });
       });
     }
+    var fabEl = document.getElementById('fab');
+    if (fabEl) fabEl.classList.toggle('hide-scene', MOB && p > .6 && p < 1);
     var c = clamp((p - .7) / .06);
     setStyle(q('ctas'), { opacity: String(c), pointerEvents: c > .5 ? 'auto' : 'none' });
   }
   function frame() {
-    var vw = window.innerWidth, vh = window.innerHeight;
-    if (vw <= 900) return;
+    var vw = SC ? SC.clientWidth : window.innerWidth, vh = SC ? SC.clientHeight : window.innerHeight;
+    if (SC) document.documentElement.style.setProperty('--vh', vh + 'px');
+    MOB = vw <= 900;
     $$('.stage[data-fit]').forEach(function (s) { fit(s, vw, vh); });
     if (hero) heroFrame(reduce ? 1 : progress(hero, vh));
     if (rec) recFrame(reduce ? 1 : progress(rec, vh));
